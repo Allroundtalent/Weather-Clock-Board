@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace = "com.filipnone.dashglanceclock"
+    namespace = "com.example.wetteruhrwidget"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.filipnone.dashglanceclock"
+        applicationId = "com.example.wetteruhrwidget"
         // java.time needs API 26. Going lower means turning on core library desugaring.
         minSdk = 26
         targetSdk = 37
