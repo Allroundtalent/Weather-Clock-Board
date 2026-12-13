@@ -19,12 +19,6 @@ android {
     // package has a Car App Library service, so the music card and the full-screen clock only
     // both show up as separate packages. The card keeps the old single app's ID, so updating
     // 0.2 installs it and keeps the music controls setting.
-    flavorDimensions += "app"
-    productFlavors {
-        create("fullscreen") {
-            dimension = "app"
-            applicationIdSuffix = ".fullscreen"
-        }
         create("card") {
             dimension = "app"
         }
@@ -71,11 +65,7 @@ dependencies {
     implementation(libs.androidx.annotation)
     // Only for BottomSheetBehavior, which both apps' design sheets use.
     implementation(libs.material)
-    "fullscreenImplementation"(libs.androidx.car.app)
-    "cardImplementation"(libs.androidx.media3.session)
-
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
-    "testFullscreenImplementation"(libs.androidx.car.app.testing)
 }

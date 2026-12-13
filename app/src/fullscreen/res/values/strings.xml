@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <string name="app_name" translatable="false">DashGlance Clock</string>
-    <string name="face_analog">Analog</string>
-    <string name="face_digital">Digital</string>
-</resources>
