@@ -4,7 +4,7 @@ keep everything here short
 
 ## Files
 
-Two apps from one module, as product flavors of `app`: `card` (DashGlance Card, applicationId `com.filipnone.dashglanceclock`, the old single app's ID) and `fullscreen` (DashGlance Clock, `com.filipnone.dashglanceclock.fullscreen`). Separate packages because Android Auto drops a package's media service when the same package has a Car App Library service (docs/android-auto.md).
+Two apps from one module, as product flavors of `app`: `card` (WetterUhrWidget, applicationId `com.filipnone.dashglanceclock`, the old single app's ID) and `fullscreen` (WetterUhrWidget, `com.filipnone.dashglanceclock.fullscreen`). Separate packages because Android Auto drops a package's media service when the same package has a Car App Library service (docs/android-auto.md).
 
 ```
 app/src/main/                shared by both apps
@@ -28,7 +28,7 @@ app/src/main/                shared by both apps
     DesignSheet.kt           bottom sheet around the picker; pull up for all groups, clock shrinks; hops 1s after opening or a face switch
     SheetHandle.kt           sheet's drag handle; the line bends into a ^ during the hop
   res/values/icon_paths.xml  icon dial and ticks; each flavor adds its mark
-app/src/fullscreen/          DashGlance Clock
+app/src/fullscreen/          WetterUhrWidget
   kotlin/.../car/
     ClockCarAppService.kt    entry point Android Auto binds to
     ClockSession.kt          one car connection; wires screen and renderer together
@@ -37,7 +37,7 @@ app/src/fullscreen/          DashGlance Clock
   kotlin/.../MainActivity.kt phone screen: clock, design sheet, credit
   res/layout-land/activity_main.xml   landscape: clock left, designs right, no sheet
   res/drawable/ic_launcher_*.xml      icon with the Android Auto mark
-app/src/card/                DashGlance Card
+app/src/card/                WetterUhrWidget
   kotlin/.../media/
     ClockMediaService.kt     media app whose card shows the clock next to the map
     ClockMediaPlayer.kt      silent Media3 player: chosen design as artwork, controls go to PhoneMusic

@@ -22,13 +22,13 @@ android {
 
     // The keystore and passwords live outside the repo, in ~/.gradle/gradle.properties.
     // Without them, release builds come out unsigned.
-    val releaseKeystore = providers.gradleProperty("dashglance.storeFile").orNull
+    val releaseKeystore = providers.gradleProperty("wetteruhr.storeFile").orNull
     val releaseSigning = releaseKeystore?.let {
         signingConfigs.create("release") {
             storeFile = file(it)
-            storePassword = providers.gradleProperty("dashglance.storePassword").get()
-            keyAlias = providers.gradleProperty("dashglance.keyAlias").get()
-            keyPassword = providers.gradleProperty("dashglance.keyPassword").get()
+            storePassword = providers.gradleProperty("wetteruhr.storePassword").get()
+            keyAlias = providers.gradleProperty("wetteruhr.keyAlias").get()
+            keyPassword = providers.gradleProperty("wetteruhr.keyPassword").get()
         }
     }
 

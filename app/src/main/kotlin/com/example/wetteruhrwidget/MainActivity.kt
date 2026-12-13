@@ -13,19 +13,23 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.ComponentActivity
+import kotlinx.coroutines.*
 import com.google.android.material.button.MaterialButton
 
 class MainActivity : ComponentActivity() {
     private lateinit var settings: CockpitSettings
     private var activeController: MediaController? = null
+    private val uiScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
 
     private val controllerCallback = object : MediaController.Callback() {
         override fun onMetadataChanged(metadata: MediaMetadata?) {
-            renderMedia(activeController)
+            findViewById<TextView>(R.id.tvLang)?.text = settings.lang
+        renderMedia(activeController)
         }
 
         override fun onPlaybackStateChanged(state: PlaybackState?) {
-            renderMedia(activeController)
+            findViewById<TextView>(R.id.tvLang)?.text = settings.lang
+        renderMedia(activeController)
         }
     }
 
@@ -55,6 +59,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        uiScope.cancel()
         activeController?.unregisterCallback(controllerCallback)
         activeController = null
         super.onDestroy()
@@ -177,12 +182,21 @@ class MainActivity : ComponentActivity() {
         )
     }
 
-    private fun render() {
-        findViewById<TextView>(R.id.tvTemperature)?.text = CockpitHelpers.tempText(14.0, settings.useCelsius)
-        renderMedia(activeController)
+    private fun renderWeather() {
+        val c = settings.weatherCity ?: "Großalmerode"
+        findViewById<TextView>(R.id.tvTemperature)?.text = CockpitHelpers.tempText(settings.weatherTempC ?: 14.0, settings.useCelsius)
+        findViewById<TextView>(R.id.tvCity)?.text = c
+        if (System.currentTimeMillis() - settings.weatherUpdatedAt > 900_000L) uiScope.launch {
+            val s = OpenMeteoClient.fetch(51.2536, 9.8031, c) ?: return@launch
+            settings.weatherTempC = s.tempC; settings.weatherCode = s.weatherCode; settings.weatherCity = s.city ?: c; settings.weatherUpdatedAt = System.currentTimeMillis()
+            findViewById<TextView>(R.id.tvTemperature)?.text = CockpitHelpers.tempText(s.tempC, settings.useCelsius)
+            findViewById<TextView>(R.id.tvCity)?.text = settings.weatherCity ?: c
+        }
     }
+    private fun render() { renderWeather(); findViewById<TextView>(R.id.tvLang)?.text = settings.lang; renderMedia(activeController) }
 
     private fun showDemo() {
+        findViewById<TextView>(R.id.tvLang)?.text = settings.lang
         val m = MediaCockpitFormatter.format("Kontra K", "Kampfgeist", "Radio / Album", lang = settings.lang)
         findViewById<TextView>(R.id.tvTrackArtistTitle)?.text = m.artistTitle
         findViewById<TextView>(R.id.tvStationOrAlbum)?.text = m.secondary

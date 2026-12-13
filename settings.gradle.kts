@@ -26,6 +26,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "DashGlanceClock"
+rootProject.name = "CockpitAA"
 
 include(":app")

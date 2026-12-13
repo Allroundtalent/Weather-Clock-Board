@@ -5,7 +5,7 @@
     <color name="brand_paper">#FFF5F5F5</color>
     <color name="ic_launcher_background">@color/brand_orange</color>
 
-    <!-- The DashGlance light accent from ClockPalette.Light. It's darker than the brand orange
+    <!-- The WetterUhrCockpit light accent from ClockPalette.Light. It's darker than the brand orange
          so it stands out on the light background. -->
     <color name="accent">#FFD9480F</color>
 </resources>
