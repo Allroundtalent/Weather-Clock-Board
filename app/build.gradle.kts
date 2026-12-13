@@ -19,10 +19,6 @@ android {
     // package has a Car App Library service, so the music card and the full-screen clock only
     // both show up as separate packages. The card keeps the old single app's ID, so updating
     // 0.2 installs it and keeps the music controls setting.
-        create("card") {
-            dimension = "app"
-        }
-    }
 
     // The keystore and passwords live outside the repo, in ~/.gradle/gradle.properties.
     // Without them, release builds come out unsigned.
