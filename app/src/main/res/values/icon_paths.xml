@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The dial and ticks both app icons share, on the 108-unit adaptive icon canvas. Each app
-     draws its own mark on the dial: the Android Auto mark (fullscreen) or a music note (card),
      with its paths in that flavor's values/icon_paths.xml. -->
 <resources>
     <string name="icon_dial" translatable="false">M54,22 A32,32 0 1,1 54,86 A32,32 0 1,1 54,22 Z</string>

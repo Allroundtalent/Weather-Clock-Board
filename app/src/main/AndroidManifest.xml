@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Shared by both apps. The fullscreen and card flavors add their Android Auto services in
-     their own manifests. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
@@ -8,7 +6,7 @@
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:supportsRtl="true"
-        android:theme="@style/Theme.DashGlanceClock">
+        android:theme="@style/Theme.WetterUhrCockpit">
 
         <meta-data
             android:name="com.google.android.gms.car.application"
@@ -22,6 +20,7 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service android:name=".CockpitNotificationListener" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
     </application>
 
 </manifest>
