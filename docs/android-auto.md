@@ -79,7 +79,7 @@ done
 
 ## Clock next to the map
 
-Tested on Android Auto 18.0 with Waze and Metrolist. The only slot beside another app's map is the media card, so DashGlance Card's `media/ClockMediaService` is a Media3 media app that plays nothing. Its card shows the clock picked on the phone as artwork, the date as title and the phone's current song as subtitle. Play/pause and skip go to whichever music app is active, through notification access.
+Tested on Android Auto 18.0 with Waze and Metrolist. The only slot beside another app's map is the media card, so CockpitAA Card's `media/ClockMediaService` is a Media3 media app that plays nothing. Its card shows the clock picked on the phone as artwork, the date as title and the phone's current song as subtitle. Play/pause and skip go to whichever music app is active, through notification access.
 
 - At 1280 x 720 the card is tall and narrow (410 x 700 on the DHU) and crops the square artwork to its middle 52%. The app's icon sits on the top edge and the text covers the bottom 45%, so `CardArtwork` draws the clock in x 24–76%, y 8–54%.
 - Android Auto draws the card. Apps only supply artwork, title, subtitle and buttons. Card artwork is dimmed: black shows as 28/255 and white as 97/255. The full media screen shows it undimmed. docs/designs.md has which designs survive that.
@@ -87,7 +87,7 @@ Tested on Android Auto 18.0 with Waze and Metrolist. The only slot beside anothe
 
 ### Why two apps
 
-The launcher lists each component as its own app. `GH.MediaAppProvider` (`lyu.b()`) drops a package's media browser service when the same package has a `CarAppService` that passes the validator, unless that service also has the SETTINGS category. The rule matches on package name, so DashGlance ships as two packages: the `card` flavor has only the media service, the `fullscreen` flavor only the `CarAppService`.
+The launcher lists each component as its own app. `GH.MediaAppProvider` (`lyu.b()`) drops a package's media browser service when the same package has a `CarAppService` that passes the validator, unless that service also has the SETTINGS category. The rule matches on package name, so CockpitAA ships as two packages: the `card` flavor has only the media service, the `fullscreen` flavor only the `CarAppService`.
 
 When both were in one package (0.2), which one you got depended on the head unit:
 
@@ -96,8 +96,8 @@ When both were in one package (0.2), which one you got depended on the head unit
 
 With two packages, tested on the DHU with both release builds installed:
 
-- DHU: two DashGlance tiles, music notes and Android Auto mark. The full-screen clock and the clock card show at the same time.
-- DHU with a car identity: only DashGlance Card. The sideloaded full-screen app is still denied.
+- DHU: two CockpitAA tiles, music notes and Android Auto mark. The full-screen clock and the clock card show at the same time.
+- DHU with a car identity: only CockpitAA Card. The sideloaded full-screen app is still denied.
 
 One APK can't install two packages. Splits of an app bundle share one package name too.
 
@@ -112,22 +112,22 @@ Tried and dropped:
 - With nothing playing, the card shows the default media app, saved in Android Auto's `default_app` preferences as `component_3PROJECTED`.
 - When something plays, `GH.MediaNowPlayingApp` (`mej.f`) takes the first playing session and saves it as the new default. With two playing it logs "Multiple playing browser services".
 - The order is the session list Android Auto last got from `MediaSessionManager`, with the media app open on screen (if any) put first. Android sends a new list only when a session is created, released or switched on or off. A session that starts playing moves to the top of Android's own list (`MediaSessionStack` logs "Pushing session to top"), but nobody is told, so Android Auto keeps the old order.
-- DashGlance follows the music app, so it starts playing after it and sits on top of Android's list, but Android Auto's copy can still have the music app first.
+- CockpitAA follows the music app, so it starts playing after it and sits on top of Android's list, but Android Auto's copy can still have the music app first.
 
-`media/SessionListNudge` fixes the order: 0.5 s after DashGlance starts playing, it opens an empty session for 0.3 s, so Android sends the current list. Tested on the DHU with a car identity and Metrolist, same steps each time (pause, force-stop DashGlance, reconnect, Android Auto resumes Metrolist):
+`media/SessionListNudge` fixes the order: 0.5 s after CockpitAA starts playing, it opens an empty session for 0.3 s, so Android sends the current list. Tested on the DHU with a car identity and Metrolist, same steps each time (pause, force-stop CockpitAA, reconnect, Android Auto resumes Metrolist):
 
 - Without the nudge, Android Auto chose Metrolist every time for the whole session.
-- With it, Metrolist won for the first two picks, then DashGlance from the nudge on, and kept the card through pause, play and skip.
+- With it, Metrolist won for the first two picks, then CockpitAA from the nudge on, and kept the card through pause, play and skip.
 
 Limits:
 
-- While another media app's own screen is open, that app gets the card. Back on the map, DashGlance gets it again.
-- Music controls have to be on. Without them DashGlance never plays, so any playing music app takes the card.
-- If the music app gets back on top without DashGlance following it, the next list change hands it the card. That didn't happen with Metrolist (Media3); Spotify wasn't tested.
+- While another media app's own screen is open, that app gets the card. Back on the map, CockpitAA gets it again.
+- Music controls have to be on. Without them CockpitAA never plays, so any playing music app takes the card.
+- If the music app gets back on top without CockpitAA following it, the next list change hands it the card. That didn't happen with Metrolist (Media3); Spotify wasn't tested.
 
 ### Other slots tried
 
-- `SuggestionManager` (navigation apps, Car API 5) works: a suggestion with the time as title shows as a card in the dashboard's right column. Android Auto only shows it while DashGlance is the active navigation app, though. Once Waze takes over, Android Auto keeps DashGlance bound and logs `SuggestionHost: Received Suggestions from 3p App` every minute, but hides the card.
+- `SuggestionManager` (navigation apps, Car API 5) works: a suggestion with the time as title shows as a card in the dashboard's right column. Android Auto only shows it while CockpitAA is the active navigation app, though. Once Waze takes over, Android Auto keeps CockpitAA bound and logs `SuggestionHost: Received Suggestions from 3p App` every minute, but hides the card.
 - Suggestion icons from an adaptive-icon mipmap render as a plain white circle. Suggestions were dropped in favor of the media card.
 - Android Auto 18.0 already contains dashboard widgets (`car_widgets`, `EarthPickerActivity`), but Google hasn't switched them on. Google's guide says widgets for cars are built with Jetpack Glance, so a Glance widget is the route once they ship.
 
